@@ -32,6 +32,10 @@ def gc_content(seq):
         return 0.0
     return sum(b in "GC" for b in counted) / len(counted)
 
+def sequence_len_GC(seq):
+    """Print seq length and GC percent"""
+    return len(seq), 100 * gc_content(seq)
+
 
 def main():
     if len(sys.argv) != 2:
@@ -40,6 +44,8 @@ def main():
     for name, seq in read_fasta(sys.argv[1]):
         print(f"{name}\tGC = {100 * gc_content(seq):.1f}%")
 
-
 if __name__ == "__main__":
     main()
+    
+
+
