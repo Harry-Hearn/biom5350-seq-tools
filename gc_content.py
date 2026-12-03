@@ -36,7 +36,12 @@ def sequence_len_GC(seq):
     """Print seq length and GC percent"""
     return len(seq), 100 * gc_content(seq)
 
-
+def AT_content(seq):
+    count = [b for b in seq if b in "ACGT"]
+    if not count:
+        return 0.0
+    return sum(b in "AT" 
+               for b in count) / len(count)
 def main():
     if len(sys.argv) != 2:
         print(__doc__)
